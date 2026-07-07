@@ -139,16 +139,28 @@ export async function handleSepayWebhook(req, res, next) {
     const referenceCode = extractReferenceCode(data);
 
     if (!referenceCode) {
-      console.warn(`SePay webhook ${data.id} has no payment code`);
+      console.warn(`SePay webhook ${data.id} has no payment code`, {
+        code: data.code,
+        content: data.content,
+        description: data.description,
+      });
       return res.status(200).json({ success: true });
     }
 
     const transferAmount = Number(data.transferAmount);
 
     if (!Number.isFinite(transferAmount) || transferAmount <= 0) {
-      console.warn(`SePay webhook ${data.id} has invalid transferAmount`);
+      console.warn(`SePay webhook ${data.id} has invalid transferAmount`, {
+        referenceCode,
+        transferAmount: data.transferAmount,
+      });
       return res.status(200).json({ success: true });
     }
+
+    console.log(`SePay webhook ${data.id} extracted payment code ${referenceCode}`, {
+      transferAmount,
+      content: data.content,
+    });
 
     const order = await Order.findOneAndUpdate(
       {
@@ -177,9 +189,25 @@ export async function handleSepayWebhook(req, res, next) {
         return res.status(200).json({ success: true });
       }
 
-      console.warn(`No payable pending order matched SePay webhook ${data.id}`);
+      console.warn(`No payable pending order matched SePay webhook ${data.id}`, {
+        referenceCode,
+        transferAmount,
+        existingOrder: existingOrder
+          ? {
+              order_id: existingOrder.order_id,
+              amount: existingOrder.amount,
+              status: existingOrder.status,
+              sepay_transaction_id: existingOrder.sepay_transaction_id,
+            }
+          : null,
+      });
       return res.status(200).json({ success: true });
     }
+
+    console.log(`SePay webhook ${data.id} marked order ${order.order_id} as paid`, {
+      referenceCode,
+      transferAmount,
+    });
 
     await notifyClient(order);
 
