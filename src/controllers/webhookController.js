@@ -43,18 +43,33 @@ function verifySepaySignature({ body, signature, timestamp }) {
   return crypto.timingSafeEqual(receivedBuffer, expectedBuffer);
 }
 
-function extractReferenceCode(code) {
-  if (!code) {
+function extractReferenceCode(data) {
+  const text = [
+    data?.code,
+    data?.content,
+    data?.description,
+  ]
+    .filter((value) => value !== undefined && value !== null)
+    .map((value) => String(value).toUpperCase())
+    .join(' ');
+
+  if (!text) {
     return null;
   }
 
-  const normalizedCode = String(code).trim().toUpperCase();
+  const paymentCodeMatch = text.match(/(?:^|[^A-Z0-9])PS([A-Z0-9]{8,10})(?=$|[^A-Z0-9])/);
 
-  if (normalizedCode.startsWith('PS')) {
-    return normalizedCode.slice(2);
+  if (paymentCodeMatch) {
+    return paymentCodeMatch[1];
   }
 
-  return normalizedCode;
+  const rawCode = data?.code ? String(data.code).trim().toUpperCase() : '';
+
+  if (/^[A-Z0-9]{8,10}$/.test(rawCode)) {
+    return rawCode;
+  }
+
+  return null;
 }
 
 async function notifyClient(order) {
@@ -121,7 +136,7 @@ export async function handleSepayWebhook(req, res, next) {
       return res.status(200).json({ success: true });
     }
 
-    const referenceCode = extractReferenceCode(data.code);
+    const referenceCode = extractReferenceCode(data);
 
     if (!referenceCode) {
       console.warn(`SePay webhook ${data.id} has no payment code`);
