@@ -46,6 +46,10 @@ const orderSchema = new mongoose.Schema(
       unique: true,
       sparse: true,
     },
+    webhook_payload: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null,
+    },
     created_at: {
       type: Date,
       default: Date.now,

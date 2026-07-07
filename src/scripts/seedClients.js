@@ -17,6 +17,11 @@ const clients = [
     name: 'Demo Client 2',
     api_key: 'demo_key_2_xyz',
   },
+  {
+    client_id: 'tunee',
+    name: 'Tunee',
+    api_key: 'tunee_key',
+  },
 ];
 
 try {
