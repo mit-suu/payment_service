@@ -18,9 +18,9 @@ const clients = [
     api_key: 'demo_key_2_xyz',
   },
   {
-    client_id: 'tunee',
-    name: 'Tunee',
-    api_key: 'tunee_key',
+    client_id: 'flintflow_prod',
+    name: 'Flintflow',
+    api_key: 'flintflow-hiep-123456',
   },
 ];
 
