@@ -18,7 +18,7 @@ Project ben thu 3 khong tu ket noi SePay truc tiep. Project ben thu 3 chi:
 Production hien tai:
 
 ```text
-https://payment-service-cfavf0dphzdnctb8.southeastasia-01.azurewebsites.net
+https://api.flintflow.io.vn/pay
 ```
 
 Local neu chay cung may:
@@ -30,7 +30,7 @@ http://localhost:5000
 Trong code project ben thu 3 nen cau hinh bang env:
 
 ```env
-PAYMENT_SERVICE_URL=https://payment-service-cfavf0dphzdnctb8.southeastasia-01.azurewebsites.net
+PAYMENT_SERVICE_URL=https://api.flintflow.io.vn/pay
 PAYMENT_CLIENT_ID=client_demo_1
 PAYMENT_API_KEY=demo_key_1_abc
 APP_PUBLIC_URL=https://your-app-domain.com
@@ -313,7 +313,7 @@ x-api-key: <PAYMENT_API_KEY>
 Vi du:
 
 ```http
-GET https://payment-service-cfavf0dphzdnctb8.southeastasia-01.azurewebsites.net/api/orders/3c534ecb-0970-4619-9716-a67dc3f586a8
+GET https://api.flintflow.io.vn/pay/api/orders/3c534ecb-0970-4619-9716-a67dc3f586a8
 x-client-id: client_demo_1
 x-api-key: demo_key_1_abc
 ```
@@ -581,7 +581,7 @@ app.post('/api/payment-callback', express.json(), async (req, res, next) => {
 ### Tao order
 
 ```bash
-curl -X POST "https://payment-service-cfavf0dphzdnctb8.southeastasia-01.azurewebsites.net/api/orders" \
+curl -X POST "https://api.flintflow.io.vn/pay/api/orders" \
   -H "Content-Type: application/json" \
   -H "x-client-id: client_demo_1" \
   -H "x-api-key: demo_key_1_abc" \
@@ -597,7 +597,7 @@ PowerShell:
 ```powershell
 Invoke-RestMethod `
   -Method Post `
-  -Uri "https://payment-service-cfavf0dphzdnctb8.southeastasia-01.azurewebsites.net/api/orders" `
+  -Uri "https://api.flintflow.io.vn/pay/api/orders" `
   -Headers @{
     "x-client-id" = "client_demo_1"
     "x-api-key" = "demo_key_1_abc"
@@ -613,7 +613,7 @@ Invoke-RestMethod `
 ### Lay status
 
 ```bash
-curl "https://payment-service-cfavf0dphzdnctb8.southeastasia-01.azurewebsites.net/api/orders/<order_id>" \
+curl "https://api.flintflow.io.vn/pay/api/orders/<order_id>" \
   -H "x-client-id: client_demo_1" \
   -H "x-api-key: demo_key_1_abc"
 ```
@@ -623,7 +623,7 @@ curl "https://payment-service-cfavf0dphzdnctb8.southeastasia-01.azurewebsites.ne
 Swagger UI cua payment service:
 
 ```text
-https://payment-service-cfavf0dphzdnctb8.southeastasia-01.azurewebsites.net/api-docs
+https://api.flintflow.io.vn/pay/api-docs
 ```
 
 Swagger chi document API cho client project:
